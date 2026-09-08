@@ -1,0 +1,16 @@
+{
+  "name": "carryo-plugins",
+  "owner": {
+    "name": "Carryo"
+  },
+  "metadata": {
+    "description": "Carryo skills for publishing HTML creations, making business websites, and sharing customer proposals."
+  },
+  "plugins": [
+    {
+      "name": "carryo",
+      "source": "./",
+      "description": "Publish HTML creations as live websites, save private drafts, and update existing Carryo links."
+    }
+  ]
+}

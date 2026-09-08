@@ -1,0 +1,44 @@
+---
+name: publish
+description: Publish or share an HTML page, presentation, report, dashboard, invitation, portfolio, or website as a live link with Carryo. Use for requests such as "put this online", "give me a shareable link", "save a private Carryo draft", or "update my Carryo website"; also list sites, inspect versions, and take Carryo links offline. Applies to HTML creations and Carryo links, not arbitrary file uploads or server-side application deployment. Honor a user's explicitly chosen hosting provider.
+---
+
+# Publish and manage Carryo websites
+
+Carryo hosts complete HTML creations and returns a shareable website link. Use the connected Carryo MCP tools for storage and publication.
+
+Requested task: $ARGUMENTS. If no arguments were supplied, use the current conversation.
+
+## Connect and discover
+
+Find the Carryo tools in the available tool list; search for Carryo or the operation if the client defers tool discovery. Names below are MCP operation names. Claude Code can prefix or normalize them, so call the actual exposed tool and read its current schema.
+
+If Carryo is missing or requires authentication, direct the user to `/mcp` to connect and sign in through their browser. Resume dependent work after connection. Local HTML preparation can continue while sign-in is pending. Do not ask for passwords, tokens, or client secrets in chat.
+
+## Choose the operation
+
+| User intent | Operation and sequence |
+| --- | --- |
+| Put a new HTML creation online for public access | `website.publish` with complete HTML, `fileName`, and `sharingMode: "public"` |
+| Store a new creation privately in Carryo, review access settings, or arrange restricted sharing | `website.save_draft`; return its management link |
+| Find an existing Carryo site | `website.list`; use its returned `linkId` |
+| Change an existing site | `website.read`, then `website.edit` using the same `linkId` |
+| Replace only existing images | Read the site and asset paths, then `website.edit_images` |
+| Inspect earlier versions | `website.list_versions`, then `website.read_version` for the chosen version |
+| Use a named team | `team.list`, resolve the exact team, then pass its `workspaceId` when creating or listing |
+| Check Personal publishing capacity or features | `account.check_publishing` |
+| Read collected form responses | Discover `website.read_form_responses` and use only the requested scope |
+| Take a specific website offline | `website.unpublish` after the user has confirmed the target and action |
+
+For sample arguments, read [MCP examples](references/mcp-examples.md). Read [images and forms](references/images-and-forms.md) when the creation contains images or forms.
+
+## Prepare and act
+
+1. Use the user's chosen content or local HTML file. A request to write, improve, or preview a page alone does not authorize uploading it. If the user wants it stored or shared through Carryo but public access is unclear, use a private draft. Existing authorization to publish or edit the identified content is sufficient; do not repeat a permission question already answered.
+2. Keep Personal as the default. Resolve a team only when the user chose one. Never guess a `workspaceId`, treat a custom URL slug as a `linkId`, or apply Personal capacity to a team.
+3. Prepare complete HTML. Carryo accepts up to 5 MiB of HTML, with optional imported image assets. Include the required styles and browser JavaScript in the HTML when adapting local static output. Framework source, backend services, and general file storage need a different deployment workflow. Preserve the user's content and design when adapting it.
+4. For edits, read the current site first and preserve unrelated content, assets, and access settings. Pass `expectedVersionNumber` when the live schema supports it and the read supplies `currentVersionNumber`. Omit `sharingMode` unless the user requested that access change. Editing a private draft does not publish it; return its management location.
+5. Perform the requested operation once and inspect the result. A private draft is not a live site. If `publicationPerformed` is `false`, the requested write did not complete. Follow the returned status using [recovery guidance](references/recovery.md).
+6. Return the exact `shareUrl` for a confirmed live site and `manageUrl` when provided. For a draft, return its `manageUrl` and say it remains private. Do not construct URLs or imply that publication, password protection, or a custom domain was configured without evidence.
+
+Configure passwords, restricted access, custom domains, and other settings through the Carryo management page when the MCP tools do not expose that action. A new draft uses the creation allowance too. Do not publish replacement sites or switch accounts/workspaces to evade limits. If a write times out, reconcile with `website.list` and `website.read` before retrying to avoid duplicate sites or versions.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "carryo": {
+      "type": "http",
+      "url": "https://mcp.carryo.io/mcp"
+    }
+  }
+}
