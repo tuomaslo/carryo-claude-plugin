@@ -4,14 +4,32 @@ Publish what you create as a live website with a shareable link. Use Carryo for 
 
 ## Install
 
-In Claude Code, run:
+### Claude desktop, web chat, and Cowork
+
+Install Carryo through **Customize → Plugins**, or upload the plugin ZIP there. Then:
+
+1. Open **Carryo → Connectors** in the plugin's management panel.
+2. If the connector says **Not added**, follow its setup action. On Team or Enterprise, an owner may need to select **Add for your team** to make it available to organization members.
+3. If setup asks, choose authentication **Always required** and OAuth client **No client ID — register one automatically**. No custom headers or client secrets are needed.
+4. Select **Connect** and sign in to your Carryo account. Each member connects their own account.
+5. Check that Carryo is enabled under the conversation's **+ → Connectors** menu. If an existing task still cannot find the tools after setup, start a new conversation with Carryo enabled.
+
+To verify the connection, ask: **"Use Carryo to check my publishing availability."** Approve the tool request if Claude asks. A successful account check verifies that read-only operation; publishing needs its own successful result.
+
+`/mcp` is a Claude Code terminal command, not a desktop or Cowork connection command. See [connection troubleshooting](skills/publish/references/connection.md) if setup is incomplete.
+
+### Claude Code terminal
+
+Run:
 
 ```text
 /plugin marketplace add tuomaslo/carryo-claude-plugin
 /plugin install carryo@carryo-plugins
 ```
 
-Run `/reload-plugins` if the install summary asks you to. Then run `/mcp`, select Carryo, and sign in through your browser when authentication is requested. The plugin connects to `https://mcp.carryo.io/mcp`. A Carryo account and internet access are required. Account and website capabilities determine which operations are available.
+Run `/reload-plugins` if the install summary asks you to. Then run `/mcp`, select Carryo, and sign in through your browser when authentication is requested.
+
+The plugin connects to `https://mcp.carryo.io/mcp`. A Carryo account and internet access are required. Account and website capabilities determine which operations are available.
 
 ## Ask naturally
 

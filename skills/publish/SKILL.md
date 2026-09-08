@@ -11,9 +11,14 @@ Requested task: $ARGUMENTS. If no arguments were supplied, use the current conve
 
 ## Connect and discover
 
-Find the Carryo tools in the available tool list; search for Carryo or the operation if the client defers tool discovery. Names below are MCP operation names. Claude Code can prefix or normalize them, so call the actual exposed tool and read its current schema.
+Find the Carryo tools in the available tool list; search for Carryo or the operation if the client defers tool discovery. A list of already-loaded tools is not a complete connector inventory. Names below are MCP operation names. Claude clients can prefix or normalize them, so call the actual exposed tool and read its current schema. A tool-search result loads a definition; it does not execute the operation or verify authentication.
 
-If Carryo is missing or requires authentication, direct the user to `/mcp` to connect and sign in through their browser. Resume dependent work after connection. Local HTML preparation can continue while sign-in is pending. Do not ask for passwords, tokens, or client secrets in chat.
+If discovery finds no Carryo tools, use connection guidance for the user's client:
+
+- **Claude desktop, web chat, or Cowork:** Open Carryo's **Manage → Connectors** panel, or **Customize → Connectors**. If it says **Not added**, the connector must first be added; on an organization account an owner may need to choose **Add for your team**. Then use **Connect** to sign in and check that Carryo is enabled for the conversation. `/mcp` is not a connection command in these clients.
+- **Claude Code terminal:** Use `/mcp`, select Carryo, and complete browser sign-in.
+
+Read [connection troubleshooting](references/connection.md) if tools remain missing, sign-in fails, or a call appears stuck. Distinguish missing tools, authentication errors, and pending approval using the actual result. When checking the connection, call `account.check_publishing` with `{}` and require a successful result before saying authentication works. Local HTML preparation can continue while setup is pending. Resume the already-authorized task after connection; do not ask for passwords, tokens, or client secrets in chat.
 
 ## Choose the operation
 
