@@ -1,7 +1,7 @@
 {
   "name": "carryo",
-  "version": "0.1.3",
-  "description": "Publish HTML pages, presentations, proposals, reports, dashboards, and portfolios as live websites with shareable links. Save private drafts and edit existing Carryo websites without changing their URLs.",
+  "version": "0.2.0",
+  "description": "Publish a website from Claude. Turn HTML into a shareable link, design a landing page with a form, or prepare a password-protected client preview.",
   "author": {
     "name": "Carryo",
     "url": "https://carryo.io"
@@ -19,5 +19,7 @@
     "reports",
     "dashboards",
     "portfolios"
-  ]
+  ],
+  "privacyPolicyUrl": "https://carryo.io/privacy",
+  "license": "LicenseRef-Proprietary"
 }

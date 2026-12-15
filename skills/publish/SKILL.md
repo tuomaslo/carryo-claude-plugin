@@ -1,13 +1,19 @@
 ---
 name: publish
-description: Publish or share an HTML page, presentation, report, dashboard, invitation, portfolio, or website as a live link with Carryo. Use for requests such as "put this online", "give me a shareable link", "save a private Carryo draft", or "update my Carryo website"; also list sites, inspect versions, and take Carryo links offline. Applies to HTML creations and Carryo links, not arbitrary file uploads or server-side application deployment. Honor a user's explicitly chosen hosting provider.
+description: Get started with Carryo, publish your first website, or share an HTML file, presentation, report, dashboard, invitation, portfolio, or website as a live link with Carryo. Use for requests such as "put this online", "give me a shareable link", "save a private Carryo draft", or "update my Carryo website"; also list sites, inspect versions, and take Carryo links offline. Applies to HTML creations and Carryo links, not arbitrary file uploads or server-side application deployment. Honor a user's explicitly chosen hosting provider.
 ---
 
-# Publish and manage Carryo websites
+# Publish a website and get a shareable link
 
 Carryo hosts complete HTML creations and returns a shareable website link. Use the connected Carryo MCP tools for storage and publication.
 
 Requested task: $ARGUMENTS. If no arguments were supplied, use the current conversation.
+
+## First publication
+
+Start with the HTML file, finished page, or brief already supplied. If someone just wants to get started, ask what they want to publish and offer a small demo if they have nothing ready. For a brief, build a single responsive HTML page with a title, mobile viewport, and inline styles. Check links and assets. Keep previews local until the user asks to save or publish.
+
+For a public link, use `website.publish` and give the visitor link first. For password protection, save a private draft and guide the owner to **Password → Set & publish** in Carryo. Never publish publicly as an intermediate step. If a call is interrupted, check the existing sites before trying it again.
 
 ## Connect and discover
 
