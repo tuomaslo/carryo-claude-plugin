@@ -18,7 +18,7 @@ When the user requests Carryo collection and the live tool supports it:
 
 - Static HTML forms use a stable `data-carryo-form="contact"` attribute and named fields. Remove placeholder submit handlers that would prevent actual submission. Static forms do not need duplicated `forms` definitions in the tool arguments.
 - Browser-only forms use `data-carryo-local` and retain local behavior.
-- JavaScript forms declare `forms` using the live schema and call `window.CarryoForms.submit(key, values)`. Await acceptance before showing success and preserve entered values when submission fails.
+- JavaScript forms declare `forms` using the live schema and call `CarryoForms.submit(key, values)`. Await acceptance before showing success and preserve entered values when submission fails.
 - Preserve existing external form destinations. Switching their destination to Carryo requires the user's intent to do so.
 - Keep form keys and field names stable on edits so existing collection behavior and response history remain associated correctly.
 

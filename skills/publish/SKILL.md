@@ -7,8 +7,6 @@ description: Get started with Carryo, publish your first website, or share an HT
 
 Carryo hosts complete HTML creations and returns a shareable website link. Use the connected Carryo MCP tools for storage and publication.
 
-Requested task: $ARGUMENTS. If no arguments were supplied, use the current conversation.
-
 ## First publication
 
 Start with the HTML file, finished page, or brief already supplied. If someone just wants to get started, ask what they want to publish and offer a small demo if they have nothing ready. For a brief, build a single responsive HTML page with a title, mobile viewport, and inline styles. Check links and assets. Keep previews local until the user asks to save or publish.
@@ -19,12 +17,9 @@ For a public link, use `website.publish` and give the visitor link first. For pa
 
 Find the Carryo tools in the available tool list; search for Carryo or the operation if the client defers tool discovery. A list of already-loaded tools is not a complete connector inventory. Names below are MCP operation names. Claude clients can prefix or normalize them, so call the actual exposed tool and read its current schema. A tool-search result loads a definition; it does not execute the operation or verify authentication.
 
-If discovery finds no Carryo tools, use connection guidance for the user's client:
+If Carryo tools are missing, check the connector in Claude’s **Manage → Connectors** panel or the MCP connection panel in Claude Code. Each user signs in to their own Carryo account. See [connection troubleshooting](references/connection.md) for workspace and conversation access.
 
-- **Claude desktop, web chat, or Cowork:** Open Carryo's **Manage → Connectors** panel, or **Customize → Connectors**. If it says **Not added**, the connector must first be added; on an organization account an owner may need to choose **Add for your team**. Then use **Connect** to sign in and check that Carryo is enabled for the conversation. `/mcp` is not a connection command in these clients.
-- **Claude Code terminal:** Use `/mcp`, select Carryo, and complete browser sign-in.
-
-Read [connection troubleshooting](references/connection.md) if tools remain missing, sign-in fails, or a call appears stuck. Distinguish missing tools, authentication errors, and pending approval using the actual result. When checking the connection, call `account.check_publishing` with `{}` and require a successful result before saying authentication works. Local HTML preparation can continue while setup is pending. Resume the already-authorized task after connection; do not ask for passwords, tokens, or client secrets in chat.
+When checking the connection, call `account.check_publishing` with `{}` and require a successful result before saying authentication works. Local HTML preparation can continue while setup is pending. Resume the already-authorized task after connection; do not ask for passwords, tokens, or client secrets in chat.
 
 ## Choose the operation
 

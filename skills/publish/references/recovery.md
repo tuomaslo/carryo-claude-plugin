@@ -4,7 +4,7 @@ Use the actual tool error or structured result to select the next step. Keep the
 
 | Result | Next step |
 | --- | --- |
-| Missing tool or authentication required | Follow [connection troubleshooting](connection.md) for the current client. Desktop, web chat, and Cowork use connector settings; `/mcp` applies only to the Claude Code terminal. Continue local preparation while setup is pending. |
+| Missing tool or authentication required | Follow [connection troubleshooting](connection.md) for the current client. Continue local preparation while setup is pending. |
 | Invalid or inaccessible `linkId` | Find the site through `website.list` in the selected scope. Do not guess IDs or edit a similarly named site. |
 | `expectedVersionNumber` conflict | Read the latest site, reconcile the requested change, and retry only after resolving the conflict. Clarify if another edit changes the user's intended outcome. |
 | Invalid HTML, image path, or source URL | Fix the reported issue. For an inaccessible required image, obtain a usable source URL or an agreed alternative. |

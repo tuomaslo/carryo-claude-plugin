@@ -15,34 +15,13 @@ For a client preview, save a private draft and set a password in Carryo before p
 | “Create a one-page website for my landscaping business.” | `/carryo:website` |
 | “Turn this scope of work into a private proposal with PDF printing.” | `/carryo:proposal` |
 
-## Install
+## Connect your Carryo account
 
-### Claude desktop, web chat, and Cowork
+Open Carryo in Claude and look under **Connectors**. Choose **Connect** and sign in to your own Carryo account. On a shared workspace, an owner may need to make Carryo available first. In Claude Code, use the Carryo entry in the MCP connection panel.
 
-Open the Carryo plugin in Claude after installing it from the directory or uploading the plugin ZIP.
+To check the connection, ask Claude to **check my Carryo publishing availability**. This reads your account limits without creating a website. If the check fails, see [connection troubleshooting](skills/publish/references/connection.md).
 
-1. Open **Carryo → Connectors** in the plugin's management panel.
-2. If the connector says **Not added**, follow its setup action. On Team or Enterprise, an owner may need to select **Add for your team** to make it available to organization members.
-3. If setup asks, choose sign-in and automatic OAuth client registration.
-4. Select **Connect** and sign in to your Carryo account. Each member connects their own account.
-5. Check that Carryo is enabled under the conversation's **+ → Connectors** menu. If an existing task still cannot find the tools after setup, start a new conversation with Carryo enabled.
-
-To verify the connection, ask: **"Use Carryo to check my publishing availability."** Approve the tool request if Claude asks. A successful account check verifies that read-only operation; publishing needs its own successful result.
-
-`/mcp` is a Claude Code terminal command, not a desktop or Cowork connection command. See [connection troubleshooting](skills/publish/references/connection.md) if setup is incomplete.
-
-### Claude Code terminal
-
-Run:
-
-```text
-/plugin marketplace add tuomaslo/carryo-claude-plugin
-/plugin install carryo@carryo-plugins
-```
-
-Run `/reload-plugins` if the install summary asks you to. Then run `/mcp`, select Carryo, and sign in through your browser when authentication is requested.
-
-The plugin connects to `https://mcp.carryo.io/mcp`. A Carryo account and internet access are required. Account and website capabilities determine which operations are available.
+The plugin uses Carryo’s hosted service at [the Carryo MCP endpoint](https://mcp.carryo.io/mcp). Available features depend on your account and the website you choose.
 
 ## Access and data
 
