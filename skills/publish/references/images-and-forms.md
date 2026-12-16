@@ -4,7 +4,7 @@ Read only the section relevant to the current page, and use the live MCP schema 
 
 ## Images
 
-Reference bundled images with relative paths in HTML, such as `images/hero.jpg`. Supply matching `assets` entries containing `path` and `sourceUrl`; `contentType` is optional. Carryo imports images from fetchable HTTP(S) URLs. The API accepts at most 20 assets per request.
+Use a relative path for each image in the website HTML. Set `path` in the matching `assets` entry to that exact path and supply a fetchable HTTP(S) URL in `sourceUrl`. The `contentType` field is optional. Carryo accepts up to 20 assets per request.
 
 Local filesystem paths, `file:` URLs, base64, and `data:` URLs are not upload inputs. Use a direct attachment URL only when the client actually exposes one that Carryo can fetch. If a needed image has no such URL, ask for a direct image URL or a version without that image. Do not upload it to another host without the user's authorization.
 

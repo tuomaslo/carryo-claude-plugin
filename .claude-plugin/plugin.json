@@ -1,6 +1,6 @@
 {
   "name": "carryo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Publish a website from Claude. Turn HTML into a shareable link, design a landing page with a form, or prepare a password-protected client preview.",
   "author": {
     "name": "Carryo",
